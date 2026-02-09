@@ -1,89 +1,241 @@
 <!-- Hero Banner -->
-<section class="relative bg-black text-white overflow-hidden">
-  <div class="absolute inset-0 opacity-10">
-    <div class="absolute top-10 left-10 w-72 h-72 bg-[#D4AF37] rounded-full filter blur-3xl"></div>
-    <div class="absolute bottom-10 right-10 w-96 h-96 bg-[#FFD700] rounded-full filter blur-3xl"></div>
+<section class="relative bg-black text-white overflow-hidden min-h-screen flex items-center">
+  <!-- Animated Background Particles -->
+  <div class="absolute inset-0">
+    <div class="absolute top-20 left-20 w-96 h-96 bg-[#D4AF37] rounded-full filter blur-3xl opacity-20 animate-float"></div>
+    <div class="absolute bottom-20 right-20 w-[32rem] h-[32rem] bg-[#FFD700] rounded-full filter blur-3xl opacity-20 animate-float delay-300"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#D4AF37] rounded-full filter blur-3xl opacity-10 animate-pulse"></div>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-    <div class="max-w-2xl">
-      <p class="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-4">🐐 Colección Premium 2026</p>
-      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
-        Estilo<br>
-        <span class="text-[#D4AF37]">Legendario.</span>
+
+  <!-- Animated Grid Pattern -->
+  <div class="absolute inset-0 bg-[linear-gradient(rgba(212,175,55,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(212,175,55,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+    <div class="text-center">
+      <!-- Logo Icon -->
+      <div class="mb-8 animate-fade-in-down">
+        <img src="/logo.jpg" alt="GoatedWear Logo" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover mx-auto animate-float shadow-2xl border-4 border-[#D4AF37]">
+      </div>
+
+      <!-- Title with Animations -->
+      <p class="text-[#D4AF37] font-bold text-sm md:text-base uppercase tracking-[0.3em] mb-6 animate-fade-in-up delay-200">
+        Premium Collection 2026
+      </p>
+      
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-black leading-none mb-8 animate-fade-in-up delay-300">
+        <span class="block animate-glow">GOATED</span>
+        <span class="block gradient-text animate-fade-in-up delay-400">WEAR</span>
       </h1>
-      <p class="text-gray-300 text-lg mb-8 max-w-lg">Moda urbana de lujo para los que marcan tendencia. Descubre lo último en streetwear premium de GoatedWear.</p>
-      <div class="flex flex-wrap gap-4">
-        <a routerLink="/collections/category/t-shirts" class="bg-[#D4AF37] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#FFD700] transition-colors text-lg">Ver Colección</a>
-        <a routerLink="/collections/season/winter" class="border-2 border-[#D4AF37] text-[#D4AF37] px-8 py-3 rounded-full font-semibold hover:bg-[#D4AF37] hover:text-black transition-colors text-lg">Invierno 2026</a>
+
+      <p class="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto animate-fade-in-up delay-500">
+        Streetwear de lujo. Estilo sin límites.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap gap-6 justify-center animate-fade-in-up delay-600">
+        <a routerLink="/collections/category/t-shirts" 
+           class="group relative bg-[#D4AF37] text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-[#FFD700] transition-all duration-300 hover-lift overflow-hidden">
+          <span class="relative z-10">Explorar Colección</span>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#FFD700] to-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </a>
+        <a routerLink="/collections/season/winter" 
+           class="group border-2 border-[#D4AF37] text-[#D4AF37] px-10 py-4 rounded-full font-bold text-lg hover:bg-[#D4AF37] hover:text-black transition-all duration-300 hover-lift">
+          Nueva Temporada
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="mt-20 animate-bounce">
+        <svg class="w-6 h-6 mx-auto text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Featured Products -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-  <div class="text-center mb-12">
-    <h2 class="text-3xl md:text-4xl font-bold text-black">Productos Destacados</h2>
-    <p class="text-gray-600 mt-3 text-lg">Selección exclusiva de nuestra colección</p>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  <div class="text-center mb-16 animate-fade-in-up">
+    <div class="inline-block mb-4">
+      <span class="text-[#D4AF37] text-sm font-bold uppercase tracking-widest">✨ Lo Mejor</span>
+    </div>
+    <h2 class="text-4xl md:text-5xl font-black text-black mb-4">
+      Productos <span class="gradient-text">Destacados</span>
+    </h2>
+    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
   </div>
 
-  <div *ngIf="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-    <div *ngFor="let i of [1,2,3,4]" class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+  <div *ngIf="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div *ngFor="let i of [1,2,3,4]" class="bg-gray-100 rounded-2xl aspect-[3/4] animate-pulse"></div>
   </div>
 
-  <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-    <app-product-card *ngFor="let product of featuredProducts" [product]="product"></app-product-card>
+  <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div *ngFor="let product of featuredProducts; let i = index" 
+         class="animate-fade-in-up hover-lift"
+         [style.animation-delay]="(i * 0.1) + 's'">
+      <app-product-card [product]="product"></app-product-card>
+    </div>
   </div>
 </section>
 
 <!-- Season Showcase -->
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-  <div class="text-center mb-12">
-    <h2 class="text-3xl md:text-4xl font-bold text-black">Comprar por Temporada</h2>
-    <p class="text-gray-600 mt-3 text-lg">Colecciones exclusivas para cada estación</p>
-  </div>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-    <a *ngFor="let season of seasons"
-       [routerLink]="['/collections/season', season.slug]"
-       class="relative group rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer">
-      <div class="absolute inset-0 bg-gradient-to-br" [ngClass]="getSeasonGradient(season.slug)"></div>
-      <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
-      <div class="relative h-full flex flex-col items-center justify-center text-white p-4">
-        <span class="text-4xl mb-3" [innerHTML]="getSeasonIcon(season.slug)"></span>
-        <h3 class="text-xl md:text-2xl font-bold">{{ season.name }}</h3>
-        <p class="text-white/70 text-sm mt-1 text-center hidden md:block">{{ season.description }}</p>
-        <span class="mt-4 border border-white/50 text-white text-sm px-4 py-1.5 rounded-full group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">Explorar</span>
+<section class="relative bg-gradient-to-b from-white to-gray-50 py-20 overflow-hidden">
+  <!-- Decorative Elements -->
+  <div class="absolute top-10 right-10 w-64 h-64 bg-[#D4AF37] rounded-full filter blur-3xl opacity-5 animate-float"></div>
+  <div class="absolute bottom-10 left-10 w-80 h-80 bg-[#FFD700] rounded-full filter blur-3xl opacity-5 animate-float delay-500"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 animate-fade-in-up">
+      <div class="inline-block mb-4">
+        <span class="text-[#D4AF37] text-sm font-bold uppercase tracking-widest">🌟 Colecciones</span>
       </div>
-    </a>
+      <h2 class="text-4xl md:text-5xl font-black text-black mb-4">
+        Explora por <span class="gradient-text">Temporada</span>
+      </h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <a *ngFor="let season of seasons; let i = index"
+         [routerLink]="['/collections/season', season.slug]"
+         class="group relative rounded-3xl overflow-hidden aspect-square cursor-pointer transform transition-all duration-500 hover:scale-105 hover:rotate-2 animate-scale-in"
+         [style.animation-delay]="(i * 0.15) + 's'">
+        <!-- Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br transition-all duration-500" 
+             [ngClass]="getSeasonGradient(season.slug)"></div>
+        
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-all duration-500"></div>
+        
+        <!-- Shine Effect -->
+        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative h-full flex flex-col items-center justify-center text-white p-6 transform transition-transform duration-500 group-hover:scale-110">
+          <span class="text-5xl md:text-6xl mb-4 animate-float" [innerHTML]="getSeasonIcon(season.slug)"></span>
+          <h3 class="text-xl md:text-2xl font-black mb-2">{{ season.name }}</h3>
+          <p class="text-white/80 text-sm text-center hidden md:block">{{ season.description }}</p>
+          <div class="mt-4 px-6 py-2 border-2 border-white/50 rounded-full text-sm font-bold backdrop-blur-sm group-hover:bg-[#D4AF37] group-hover:border-[#D4AF37] group-hover:text-black transition-all duration-300">
+            Explorar
+          </div>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
 <!-- Category Grid -->
-<section class="bg-gray-50 py-16">
+<section class="relative bg-white py-20">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-black">Comprar por Categoría</h2>
-      <p class="text-gray-600 mt-3 text-lg">Encuentra exactamente lo que buscas</p>
+    <div class="text-center mb-16 animate-fade-in-up">
+      <div class="inline-block mb-4">
+        <span class="text-[#D4AF37] text-sm font-bold uppercase tracking-widest">🎯 Categorías</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-black text-black mb-4">
+        Encuentra tu <span class="gradient-text">Estilo</span>
+      </h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto"></div>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
-      <a *ngFor="let cat of categories"
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+      <a *ngFor="let cat of categories; let i = index"
          [routerLink]="['/collections/category', cat.slug]"
-         class="relative group rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-lg transition-all border border-gray-100 p-6 md:p-8 flex flex-col items-center text-center">
-        <div class="w-16 h-16 bg-black/5 rounded-full flex items-center justify-center mb-4 group-hover:bg-[#D4AF37]/10 transition-colors">
-          <svg class="w-8 h-8 text-black group-hover:text-[#D4AF37] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+         class="group relative rounded-2xl overflow-hidden bg-gradient-to-br from-white to-gray-50 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-200 p-8 flex flex-col items-center text-center hover-lift hover-scale animate-fade-in-up"
+         [style.animation-delay]="(i * 0.1) + 's'">
+        <!-- Decorative Circle -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37] rounded-full filter blur-3xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 transform translate-x-16 -translate-y-16"></div>
+        
+        <!-- Icon Container -->
+        <div class="relative w-20 h-20 bg-gradient-to-br from-black to-gray-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-lg">
+          <svg class="w-10 h-10 text-[#D4AF37] group-hover:text-[#FFD700] transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+          </svg>
         </div>
-        <h3 class="font-bold text-black text-lg group-hover:text-[#D4AF37] transition-colors">{{ cat.name }}</h3>
-        <p class="text-gray-500 text-sm mt-1">{{ cat.description }}</p>
+        
+        <!-- Content -->
+        <h3 class="font-black text-black text-xl mb-2 group-hover:text-[#D4AF37] transition-colors duration-300">{{ cat.name }}</h3>
+        <p class="text-gray-500 text-sm">{{ cat.description }}</p>
+        
+        <!-- Arrow -->
+        <div class="mt-4 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+          <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </div>
       </a>
     </div>
   </div>
 </section>
 
 <!-- CTA Banner -->
-<section class="bg-black text-white py-16">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h2 class="text-3xl md:text-4xl font-bold mb-4">Únete a la Familia GoatedWear 🐐</h2>
-    <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">Crea una cuenta para guardar tus favoritos, seguir tus pedidos y obtener acceso exclusivo a nuevos lanzamientos de GoatedWear.</p>
-    <a routerLink="/register" class="inline-block bg-[#D4AF37] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#FFD700] transition-colors text-lg">Registrarse</a>
+<section class="relative bg-black text-white py-24 overflow-hidden">
+  <!-- Animated Background -->
+  <div class="absolute inset-0">
+    <div class="absolute top-10 left-10 w-96 h-96 bg-[#D4AF37] rounded-full filter blur-3xl opacity-20 animate-float"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-[#FFD700] rounded-full filter blur-3xl opacity-20 animate-float delay-400"></div>
+  </div>
+
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Icon -->
+    <div class="mb-8 animate-bounce">
+      <img src="/logo.jpg" alt="GoatedWear Logo" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover mx-auto shadow-2xl border-4 border-[#D4AF37]">
+    </div>
+
+    <!-- Title -->
+    <h2 class="text-4xl md:text-6xl font-black mb-6 animate-fade-in-up">
+      Únete a la <span class="gradient-text animate-glow">Familia</span>
+    </h2>
+
+    <!-- Description -->
+    <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-200">
+      Acceso exclusivo a lanzamientos, promociones especiales y contenido premium. Sé parte de la comunidad GoatedWear.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="flex flex-wrap gap-4 justify-center animate-fade-in-up delay-400">
+      <a routerLink="/register" 
+         class="group relative bg-[#D4AF37] text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-[#FFD700] transition-all duration-300 hover-lift overflow-hidden">
+        <span class="relative z-10">Registrarse Ahora</span>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#FFD700] to-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      </a>
+      <a routerLink="/login" 
+         class="border-2 border-[#D4AF37] text-[#D4AF37] px-10 py-4 rounded-full font-bold text-lg hover:bg-[#D4AF37] hover:text-black transition-all duration-300 hover-lift">
+        Iniciar Sesión
+      </a>
+    </div>
+
+    <!-- Features -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 animate-fade-in-up delay-600">
+      <div class="flex flex-col items-center">
+        <div class="w-12 h-12 bg-[#D4AF37]/20 rounded-full flex items-center justify-center mb-3">
+          <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+          </svg>
+        </div>
+        <h4 class="text-white font-bold mb-1">Acceso Anticipado</h4>
+        <p class="text-gray-400 text-sm">Nuevos productos antes que nadie</p>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="w-12 h-12 bg-[#D4AF37]/20 rounded-full flex items-center justify-center mb-3">
+          <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h4 class="text-white font-bold mb-1">Descuentos Exclusivos</h4>
+        <p class="text-gray-400 text-sm">Ofertas especiales para miembros</p>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="w-12 h-12 bg-[#D4AF37]/20 rounded-full flex items-center justify-center mb-3">
+          <svg class="w-6 h-6 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </div>
+        <h4 class="text-white font-bold mb-1">Comunidad Premium</h4>
+        <p class="text-gray-400 text-sm">Conecta con otros entusiastas</p>
+      </div>
+    </div>
   </div>
 </section>
