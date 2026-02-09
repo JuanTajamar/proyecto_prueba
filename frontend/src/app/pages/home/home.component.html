@@ -1,0 +1,89 @@
+<!-- Hero Banner -->
+<section class="relative bg-black text-white overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-10 left-10 w-72 h-72 bg-[#D4AF37] rounded-full filter blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 bg-[#FFD700] rounded-full filter blur-3xl"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+    <div class="max-w-2xl">
+      <p class="text-[#D4AF37] font-semibold text-sm uppercase tracking-widest mb-4">🐐 Colección Premium 2026</p>
+      <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+        Estilo<br>
+        <span class="text-[#D4AF37]">Legendario.</span>
+      </h1>
+      <p class="text-gray-300 text-lg mb-8 max-w-lg">Moda urbana de lujo para los que marcan tendencia. Descubre lo último en streetwear premium de GoatedWear.</p>
+      <div class="flex flex-wrap gap-4">
+        <a routerLink="/collections/category/t-shirts" class="bg-[#D4AF37] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#FFD700] transition-colors text-lg">Ver Colección</a>
+        <a routerLink="/collections/season/winter" class="border-2 border-[#D4AF37] text-[#D4AF37] px-8 py-3 rounded-full font-semibold hover:bg-[#D4AF37] hover:text-black transition-colors text-lg">Invierno 2026</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-black">Productos Destacados</h2>
+    <p class="text-gray-600 mt-3 text-lg">Selección exclusiva de nuestra colección</p>
+  </div>
+
+  <div *ngIf="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div *ngFor="let i of [1,2,3,4]" class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+  </div>
+
+  <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <app-product-card *ngFor="let product of featuredProducts" [product]="product"></app-product-card>
+  </div>
+</section>
+
+<!-- Season Showcase -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-black">Comprar por Temporada</h2>
+    <p class="text-gray-600 mt-3 text-lg">Colecciones exclusivas para cada estación</p>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+    <a *ngFor="let season of seasons"
+       [routerLink]="['/collections/season', season.slug]"
+       class="relative group rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer">
+      <div class="absolute inset-0 bg-gradient-to-br" [ngClass]="getSeasonGradient(season.slug)"></div>
+      <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+      <div class="relative h-full flex flex-col items-center justify-center text-white p-4">
+        <span class="text-4xl mb-3" [innerHTML]="getSeasonIcon(season.slug)"></span>
+        <h3 class="text-xl md:text-2xl font-bold">{{ season.name }}</h3>
+        <p class="text-white/70 text-sm mt-1 text-center hidden md:block">{{ season.description }}</p>
+        <span class="mt-4 border border-white/50 text-white text-sm px-4 py-1.5 rounded-full group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">Explorar</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Category Grid -->
+<section class="bg-gray-50 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-black">Comprar por Categoría</h2>
+      <p class="text-gray-600 mt-3 text-lg">Encuentra exactamente lo que buscas</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+      <a *ngFor="let cat of categories"
+         [routerLink]="['/collections/category', cat.slug]"
+         class="relative group rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-lg transition-all border border-gray-100 p-6 md:p-8 flex flex-col items-center text-center">
+        <div class="w-16 h-16 bg-black/5 rounded-full flex items-center justify-center mb-4 group-hover:bg-[#D4AF37]/10 transition-colors">
+          <svg class="w-8 h-8 text-black group-hover:text-[#D4AF37] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+        </div>
+        <h3 class="font-bold text-black text-lg group-hover:text-[#D4AF37] transition-colors">{{ cat.name }}</h3>
+        <p class="text-gray-500 text-sm mt-1">{{ cat.description }}</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="bg-black text-white py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">Únete a la Familia GoatedWear 🐐</h2>
+    <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">Crea una cuenta para guardar tus favoritos, seguir tus pedidos y obtener acceso exclusivo a nuevos lanzamientos de GoatedWear.</p>
+    <a routerLink="/register" class="inline-block bg-[#D4AF37] text-black px-8 py-3 rounded-full font-semibold hover:bg-[#FFD700] transition-colors text-lg">Registrarse</a>
+  </div>
+</section>

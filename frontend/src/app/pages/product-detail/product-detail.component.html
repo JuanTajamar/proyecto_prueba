@@ -1,0 +1,110 @@
+<div *ngIf="loading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="bg-gray-100 rounded-xl aspect-[3/4] animate-pulse"></div>
+    <div class="space-y-4">
+      <div class="bg-gray-100 h-8 w-3/4 rounded animate-pulse"></div>
+      <div class="bg-gray-100 h-6 w-1/4 rounded animate-pulse"></div>
+      <div class="bg-gray-100 h-24 rounded animate-pulse"></div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!loading && product" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Breadcrumb -->
+  <nav class="flex items-center text-sm text-gray-500 mb-6">
+    <a routerLink="/" class="hover:text-[#e94560] transition">Home</a>
+    <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+    <a [routerLink]="['/collections/category', product.category_slug]" class="hover:text-[#e94560] transition">{{ product.category_name }}</a>
+    <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+    <span class="text-[#1a1a2e] font-medium">{{ product.name }}</span>
+  </nav>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+    <!-- Image Gallery -->
+    <div>
+      <div class="bg-gray-100 rounded-2xl overflow-hidden aspect-[3/4] mb-4">
+        <img [src]="selectedImage" [alt]="product.name" class="w-full h-full object-cover">
+      </div>
+      <div class="flex space-x-3">
+        <button *ngFor="let img of gallery" (click)="selectImage(img)"
+                class="w-20 h-20 rounded-lg overflow-hidden border-2 transition-colors"
+                [class.border-\[\#e94560\]]="img === selectedImage"
+                [class.border-gray-200]="img !== selectedImage">
+          <img [src]="img" [alt]="product.name" class="w-full h-full object-cover">
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-sm text-[#e94560] font-medium uppercase tracking-wider">{{ product.category_name }}</span>
+        <span class="text-gray-300">|</span>
+        <span class="text-sm text-gray-500">{{ product.season_name }} Collection</span>
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-bold text-[#1a1a2e] mb-4">{{ product.name }}</h1>
+
+      <p class="text-3xl font-bold text-[#1a1a2e] mb-6">${{ product.price.toFixed(2) }}</p>
+
+      <p class="text-gray-600 leading-relaxed mb-8">{{ product.description }}</p>
+
+      <!-- Size Selector -->
+      <div class="mb-6" *ngIf="product.sizes && product.sizes.length > 0">
+        <label class="block text-sm font-semibold text-[#1a1a2e] mb-3">
+          Size <span *ngIf="selectedSize" class="text-gray-500 font-normal">- {{ selectedSize }}</span>
+        </label>
+        <div class="flex flex-wrap gap-2">
+          <button *ngFor="let size of product.sizes"
+                  (click)="size.stock > 0 ? selectSize(size.size) : null"
+                  [class.bg-\[\#1a1a2e\]]="selectedSize === size.size"
+                  [class.text-white]="selectedSize === size.size"
+                  [class.border-\[\#1a1a2e\]]="selectedSize === size.size"
+                  [class.opacity-40]="size.stock === 0"
+                  [class.cursor-not-allowed]="size.stock === 0"
+                  [class.line-through]="size.stock === 0"
+                  class="min-w-[3rem] px-4 py-2.5 border border-gray-200 rounded-lg text-sm font-medium hover:border-[#1a1a2e] transition-colors">
+            {{ size.size }}
+          </button>
+        </div>
+        <p *ngIf="selectedSize" class="text-xs text-gray-500 mt-2">{{ getSizeStock(selectedSize) }} in stock</p>
+      </div>
+
+      <!-- Quantity -->
+      <div class="mb-8">
+        <label class="block text-sm font-semibold text-[#1a1a2e] mb-3">Quantity</label>
+        <div class="flex items-center border border-gray-200 rounded-lg w-fit">
+          <button (click)="changeQuantity(-1)" [disabled]="quantity <= 1"
+                  class="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-50 disabled:opacity-40 transition">-</button>
+          <span class="w-12 text-center font-medium">{{ quantity }}</span>
+          <button (click)="changeQuantity(1)" [disabled]="quantity >= 10"
+                  class="w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-50 disabled:opacity-40 transition">+</button>
+        </div>
+      </div>
+
+      <!-- Add to Cart -->
+      <button (click)="addToCart()" [disabled]="!selectedSize"
+              class="w-full bg-[#1a1a2e] text-white py-4 rounded-full font-semibold text-lg hover:bg-[#e94560] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+        {{ addedToCart ? 'Added to Cart!' : (selectedSize ? 'Add to Cart' : 'Select a Size') }}
+      </button>
+
+      <!-- Success Toast -->
+      <div *ngIf="addedToCart" class="mt-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span class="text-sm font-medium">{{ product.name }} ({{ selectedSize }}) added to your cart!</span>
+      </div>
+
+      <!-- Shipping Info -->
+      <div class="mt-8 border-t border-gray-100 pt-6 space-y-3">
+        <div class="flex items-center text-sm text-gray-600">
+          <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+          Free shipping on orders over $100
+        </div>
+        <div class="flex items-center text-sm text-gray-600">
+          <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          30-day return policy
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

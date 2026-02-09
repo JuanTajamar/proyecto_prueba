@@ -1,0 +1,28 @@
+<div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-200">
+  <a [routerLink]="['/products', product.id]" class="block">
+    <div class="relative overflow-hidden aspect-[3/4] bg-gray-100">
+      <img [src]="product.image_url" [alt]="product.name"
+           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+      <div *ngIf="product.is_featured" class="absolute top-3 left-3 bg-[#D4AF37] text-black text-xs font-bold px-3 py-1 rounded-full">
+        ⭐ Destacado
+      </div>
+      <div class="absolute top-3 right-3 bg-black/80 backdrop-blur-sm text-xs font-medium px-2 py-1 rounded-full text-white">
+        {{ product.season_name }}
+      </div>
+    </div>
+  </a>
+  <div class="p-4">
+    <p class="text-xs text-[#D4AF37] font-medium uppercase tracking-wider mb-1">{{ product.category_name }}</p>
+    <a [routerLink]="['/products', product.id]" class="block">
+      <h3 class="font-semibold text-black group-hover:text-[#D4AF37] transition-colors line-clamp-1">{{ product.name }}</h3>
+    </a>
+    <p class="text-gray-500 text-sm mt-1 line-clamp-2">{{ product.description }}</p>
+    <div class="mt-3 flex items-center justify-between">
+      <span class="text-lg font-bold text-black">{{ product.price.toFixed(2) }}€</span>
+      <a [routerLink]="['/products', product.id]"
+         class="bg-black text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#D4AF37] hover:text-black transition-colors">
+        Ver
+      </a>
+    </div>
+  </div>
+</div>
